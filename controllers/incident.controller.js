@@ -68,15 +68,24 @@ const getAllIncidents = (req, res) => {
 
 const createIncident = (req, res) => {
     const {
-        ticket_number,
         category_id,
         priority_id,
-        status_id,
         subject,
         description
     } = req.body;
 
     const user_id = req.user.user_id;
+    const status_id = 1; // Open
+
+    if (!category_id || !priority_id || !subject) {
+        return res.status(400).json({
+            message: "Category, priority and subject are required"
+        });
+    }
+
+    // Generate a unique ticket number
+    const ticket_number = `INC-${Date.now()}`;
+
     const sql = `
         INSERT INTO INCIDENT
         (ticket_number, user_id, category_id, priority_id,
@@ -91,12 +100,12 @@ const createIncident = (req, res) => {
         priority_id,
         status_id,
         subject,
-        description
+        description || null
     ];
 
     db.query(sql, values, (err, result) => {
         if (err) {
-            console.error(err);
+            console.error("Create incident error:", err);
             return res.status(500).json({
                 message: "Failed to create incident"
             });
@@ -104,7 +113,8 @@ const createIncident = (req, res) => {
 
         res.status(201).json({
             message: "Incident created successfully",
-            incident_id: result.insertId
+            incident_id: result.insertId,
+            ticket_number
         });
     });
 };

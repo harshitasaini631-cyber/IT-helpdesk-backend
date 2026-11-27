@@ -11,6 +11,7 @@ const problemRouter = require("./routes/problem.routes");
 const escalationRouter = require("./routes/escalation.routes");
 const authRouter = require("./routes/auth.routes");
 const incidentActivityRouter = require("./routes/incidentActivity.routes");
+const lookupRouter = require("./routes/lookup.routes");
 const connectMongoDB = require("./config/mongo");
 require("dotenv").config();
 
@@ -29,6 +30,7 @@ app.use("/api/services", serviceRouter);
 app.use("/api/problems", problemRouter);
 app.use("/api/escalations", escalationRouter);
 app.use("/api/auth", authRouter);
+app.use("/api/lookups", lookupRouter);
 app.use("/api/activities", incidentActivityRouter);
 connectMongoDB();
 
